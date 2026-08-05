@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Sokat — real-time multiplayer board game (Rust / Bevy / SpacetimeDB)</title>
+    <meta
+      name="description"
+      content="A settlers-style strategy board game. Native Rust client compiled to WebAssembly, talking to a SpacetimeDB backend. Play instantly as a guest against bots."
+    />
+    
+<script type="module">
+import init, * as bindings from './sokat-bevy-69529265af2479de.js';
+const wasm = await init({ module_or_path: './sokat-bevy-69529265af2479de_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #3b6ea5;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        outline: none;
+        touch-action: none;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        color: #eaf2fb;
+        background: #3b6ea5;
+        transition: opacity 0.6s ease;
+        z-index: 10;
+      }
+      #boot.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot .logo {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+      #boot .sub {
+        font-size: 15px;
+        opacity: 0.85;
+      }
+      .spinner {
+        width: 34px;
+        height: 34px;
+        border: 4px solid rgba(255, 255, 255, 0.25);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  <link rel="modulepreload" href="./sokat-bevy-69529265af2479de.js" crossorigin="anonymous" integrity="sha384-JZEf5n+NtwLFqbnHjxv9usCYkeCa1fcVda4tz1q/FprHDEiAi982xfVVDhhzlWNG"><link rel="preload" href="./sokat-bevy-69529265af2479de_bg.wasm" crossorigin="anonymous" integrity="sha384-1sABzmG2OilRLT7zutVQUSc7/D2SGVusrISvL3G1Bj4KsO7Lq1h2uePCEfSzftVB" as="fetch" type="application/wasm"></head>
+  <body>
+    <canvas id="sokat"></canvas>
+    <div id="boot">
+      <div class="logo">Sokat</div>
+      <div class="spinner"></div>
+      <div class="sub">Loading the game… (a few MB of WebAssembly)</div>
+    </div>
+    <script>
+      // Trunk fires this once the wasm module has initialized and started.
+      const boot = document.getElementById("boot");
+      const hide = () => boot && boot.classList.add("hidden");
+      window.addEventListener("TrunkApplicationStarted", () =>
+        setTimeout(hide, 1200),
+      );
+      // Fallback in case the event is missed.
+      setTimeout(hide, 12000);
+    </script>
+  </body>
+</html>
